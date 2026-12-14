@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wolke</title>
+<meta name="description" content="Deine Dateien in deiner Nextcloud">
+<meta name="theme-color" content="#f3f2ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07080d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wolke">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/wolke.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/lib/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css?v=__V__">
+<link rel="stylesheet" href="/design.css?v=__V__">
+<script src="/thema.js?v=__V__"></script>
+<!-- ios-kopf: Anfang --><script src="/ios-kopf.js?v=__V__" defer></script><!-- ios-kopf: Ende -->
+<script type="module" src="/app.js?v=__V__"></script>
+</head>
+<body>
+<div id="app" aria-live="polite">
+  <div class="start-laden"><div class="wolke-logo gross"></div></div>
+</div>
+<div id="schichten"></div>
+<div id="meldungen" role="status" aria-live="polite"></div>
+</body>
+</html>

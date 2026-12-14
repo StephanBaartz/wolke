@@ -1,0 +1,54 @@
+# Beispiel: Nextcloud + Wolke zusammen (für einen frischen Rechner ohne Nextcloud).
+# Aufruf aus dem Hauptordner des Repos:
+#   cp .env.example .env   (WOLKE_NEXTCLOUD=http://nextcloud setzen, Passwörter unten ändern!)
+#   docker compose -f beispiele/docker-compose.mit-nextcloud.yml up -d --build
+# Danach: Nextcloud unter http://127.0.0.1:8080 (Admin anlegen ist schon erledigt), Wolke unter http://127.0.0.1:8777
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    command: --transaction-isolation=READ-COMMITTED
+    environment:
+      MARIADB_ROOT_PASSWORD: bitte-aendern-root
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: bitte-aendern-db
+    volumes:
+      - db:/var/lib/mysql
+
+  nextcloud:
+    image: nextcloud:apache
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: bitte-aendern-db
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: bitte-aendern-admin
+      # "nextcloud" muss drinstehen, damit die Wolke Nextcloud intern unter http://nextcloud erreicht
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost 127.0.0.1 nextcloud
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - nextcloud:/var/www/html
+
+  wolke:
+    build: ..
+    image: wolke:local
+    restart: unless-stopped
+    depends_on: [nextcloud]
+    env_file: ../.env
+    environment:
+      WOLKE_NEXTCLOUD: http://nextcloud
+      WOLKE_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8777:8777"
+    volumes:
+      - wolke-daten:/daten
+
+volumes:
+  db:
+  nextcloud:
+  wolke-daten:

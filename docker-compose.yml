@@ -1,0 +1,29 @@
+# Wolke allein – zeigt auf eine Nextcloud, die schon läuft.
+# Start:  cp .env.example .env  →  Werte eintragen  →  docker compose up -d --build
+services:
+  wolke:
+    build: .
+    image: wolke:local
+    container_name: wolke
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      WOLKE_HOST: 0.0.0.0
+      PORT: 8777
+    # Nur lokal erreichbar. Von außen über HTTPS-Proxy (Caddy/nginx) oder `tailscale serve` freigeben.
+    ports:
+      - "127.0.0.1:8777:8777"
+    volumes:
+      - wolke-daten:/daten
+      # Server-Reiter (optional, NUR LESEN): Ordner des Rechners schreibgeschützt einbinden
+      # und in .env WOLKE_SERVER=1 und WOLKE_SERVER_WURZELN=/host/srv,/host/log setzen.
+      # - /srv:/host/srv:ro
+      # - /var/log:/host/log:ro
+      # - /home/DEINNAME/Dokumente:/host/dokumente:ro
+    # Läuft Nextcloud direkt auf dem Rechner (nicht in Docker) unter z. B. Port 8080,
+    # dann in .env WOLKE_NEXTCLOUD=http://host.docker.internal:8080 setzen:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  wolke-daten:

@@ -1,0 +1,31 @@
+# systemd-Dienst für die Wolke ohne Docker.
+# 1. Repo nach /opt/wolke legen, dort: npm ci --omit=dev
+# 2. cp config.example.json /opt/wolke/daten/config.json  und anpassen (chmod 600)
+# 3. Benutzer anpassen (User=/Group=), diese Datei nach /etc/systemd/system/wolke.service kopieren
+# 4. sudo systemctl daemon-reload && sudo systemctl enable --now wolke
+[Unit]
+Description=Wolke – eigene Oberfläche für Nextcloud
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Eigener Benutzer empfohlen (sudo useradd -r -s /usr/sbin/nologin wolke).
+# Der Server-Reiter sieht genau das, was dieser Benutzer lesen darf.
+User=wolke
+Group=wolke
+WorkingDirectory=/opt/wolke
+Environment=NODE_ENV=production LANG=de_DE.UTF-8
+# Environment=WOLKE_DATEN=/opt/wolke/daten
+ExecStart=/usr/bin/node server.mjs
+Restart=always
+RestartSec=5
+Nice=5
+NoNewPrivileges=true
+UMask=0077
+# Zusätzliche Härtung: Programmordner nur lesen, nur der Datenordner ist beschreibbar
+ProtectSystem=strict
+ReadWritePaths=/opt/wolke/daten
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

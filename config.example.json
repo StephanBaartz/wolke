@@ -1,0 +1,49 @@
+{
+  "name": "Meine Cloud",
+  "nextcloud": "http://127.0.0.1:8080",
+  "nextcloudLink": "https://cloud.example.org",
+  "port": 8777,
+  "host": "127.0.0.1",
+  "benutzerVorgabe": "",
+  "cookieSicher": true,
+  "hinterProxy": true,
+  "frameAncestors": [],
+  "datenPlatte": "/",
+
+  "paperless": "",
+  "paperlessToken": "",
+  "paperlessUrl": "",
+  "immichUrl": "",
+
+  "ablage": [
+    ["Arbeit", "#0a84ff"],
+    ["Finanzen", "#30b158"],
+    ["Verträge & Versicherungen", "#5e5ce6"],
+    ["Gesundheit", "#ff375f"],
+    ["Persönliches", "#ff9f0a"],
+    ["Bilder & Medien", "#bf5af2"],
+    ["_Zu prüfen", "#8e8e93"]
+  ],
+
+  "server": {
+    "aktiv": false,
+    "benutzer": ["admin"],
+    "wurzeln": ["/srv", "/var/log"],
+    "suchStart": "/srv",
+    "schnellorte": [
+      ["/srv", "Daten (/srv)", "ordner"],
+      ["/var/log", "Protokolle", "datei"]
+    ],
+    "orte": [
+      { "gruppe": "Daten", "orte": [
+        ["/srv", "Daten", "Alles unter /srv"]
+      ] },
+      { "gruppe": "System", "orte": [
+        ["/var/log", "Protokolle", "Logdateien"]
+      ] }
+    ],
+    "plattenNamen": { "/": "System" },
+    "nieMessen": [],
+    "nichtAutoMessen": ["/"]
+  }
+}
